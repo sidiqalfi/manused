@@ -1,0 +1,373 @@
+.page {
+  --night: #0c0c0d;
+  --paper: #ece8e1;
+  --ink: #171614;
+  --muted: #5f5a53;
+  --muted-on-dark: #a5a29c;
+  --line: #cbc6be;
+  --line-on-dark: #363433;
+  --outline: #817b71;
+  --field-background: #f8f6f0;
+  --gutter: clamp(1.25rem, 6.667vw, 1.625rem);
+  --form-width: 27.5rem;
+
+  display: grid;
+  min-block-size: 100svh;
+  grid-template-rows: auto 1fr;
+  color: var(--ink);
+  background: var(--paper);
+  color-scheme: light;
+}
+
+.header {
+  display: grid;
+  min-block-size: 6.8125rem;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: .75rem;
+  padding: 0 var(--gutter) .1875rem;
+  color: var(--paper);
+  background: var(--night);
+}
+
+.wordmark {
+  font-size: 1.3125rem;
+  font-weight: 800;
+  line-height: 1.6875rem;
+  letter-spacing: -.022em;
+}
+
+.homeLink {
+  display: inline-flex;
+  min-block-size: 3rem;
+  align-items: center;
+  gap: .625rem;
+  padding-inline: .75rem;
+  border-radius: .5rem;
+  font-size: .875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+}
+
+.homeLink svg {
+  flex: none;
+}
+
+.homeLink:hover {
+  background: color-mix(in srgb, currentColor 7%, transparent);
+}
+
+.homeLink:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.brand {
+  display: none;
+  color: var(--paper);
+  background: var(--night);
+}
+
+.brandTitle {
+  font-weight: 800;
+  letter-spacing: -.04em;
+}
+
+.brandDetails {
+  display: none;
+}
+
+.main {
+  min-inline-size: 0;
+  padding: clamp(2.25rem, 8.18svh, 4.3125rem) var(--gutter) 3rem;
+}
+
+.content {
+  inline-size: min(100%, var(--form-width));
+  margin-inline: auto;
+}
+
+.heading {
+  font-size: 2.125rem;
+  font-weight: 800;
+  line-height: 1.175;
+  letter-spacing: -.037em;
+}
+
+.intro {
+  margin-block-start: .8125rem;
+  color: var(--muted);
+  font-size: .9375rem;
+  line-height: 1.375rem;
+}
+
+.form {
+  margin-block-start: 2rem;
+}
+
+.credentials,
+.guest {
+  display: grid;
+}
+
+.credentials {
+  gap: 1.1875rem;
+}
+
+.field {
+  gap: .5625rem;
+}
+
+.label {
+  font-size: .875rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+}
+
+.input {
+  block-size: 3.125rem;
+  padding-inline: .875rem;
+  border: 1px solid var(--outline);
+  border-radius: .6875rem;
+  color: var(--ink);
+  background: var(--field-background);
+  font-size: 1rem;
+  line-height: 1.375rem;
+  transition: none;
+}
+
+.input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.submit,
+.guestButton {
+  inline-size: 100%;
+  padding: .625rem 1rem;
+  border-radius: 100vw;
+  font-size: .9375rem;
+  font-weight: 600;
+  line-height: 1.375rem;
+  white-space: normal;
+  transition: none;
+  translate: none;
+}
+
+.submit {
+  block-size: auto;
+  min-block-size: 3.25rem;
+  margin-block-start: .1875rem;
+  color: var(--paper);
+  background: var(--ink);
+}
+
+.submit:hover {
+  background: #2b2825;
+}
+
+.guest {
+  gap: .6875rem;
+  margin-block-start: 1.75rem;
+  padding-block-start: 1.0625rem;
+  border-block-start: 1px solid var(--line);
+}
+
+.guestNote,
+.error {
+  font-size: .875rem;
+  line-height: 1.25rem;
+}
+
+.guestNote {
+  color: var(--muted);
+}
+
+.guestButton {
+  block-size: auto;
+  min-block-size: 3.125rem;
+  border: 1px solid var(--outline);
+  color: var(--ink);
+  background: transparent;
+}
+
+.guestButton:hover {
+  background: #e1dbd3;
+}
+
+.input:focus-visible,
+.submit:focus-visible,
+.guestButton:focus-visible {
+  border-color: var(--ink);
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+.error {
+  color: #9e2c24;
+}
+
+@media (min-width: 40rem) {
+  .page {
+    --gutter: clamp(1.625rem, 7.29vw, 3.5rem);
+
+    grid-template-rows: auto auto 1fr;
+  }
+
+  .header {
+    min-block-size: 6.1875rem;
+    padding-block: .4375rem 0;
+  }
+
+  .wordmark {
+    font-size: 1.375rem;
+    line-height: 1.75rem;
+  }
+
+  .homeLink {
+    padding-inline: .875rem;
+  }
+
+  .brand {
+    display: block;
+    padding-inline: var(--gutter);
+  }
+
+  .brandInner {
+    padding-block: 1.625rem 2.0625rem;
+    border-block-start: 1px solid var(--line-on-dark);
+  }
+
+  .brandTitle {
+    margin-inline-start: -.04em;
+    font-size: min(6.64vw, 3.1875rem);
+    line-height: 1.1;
+  }
+
+  .main {
+    padding-block-start: clamp(3.5rem, 9.96svh, 6.375rem);
+  }
+
+  .heading {
+    font-size: 2.9375rem;
+    line-height: 3.375rem;
+  }
+
+  .intro {
+    margin-block-start: .875rem;
+    font-size: 1rem;
+    line-height: 1.5rem;
+  }
+
+  .form {
+    margin-block-start: 1.9375rem;
+  }
+
+  .credentials {
+    gap: 1.5rem;
+  }
+
+  .submit {
+    margin-block-start: -.0625rem;
+  }
+
+  .input {
+    block-size: 3.25rem;
+  }
+
+  .guest {
+    gap: .75rem;
+    margin-block-start: 1.875rem;
+    padding-block-start: 1.125rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .page {
+    --gutter: clamp(2rem, 6.111vw, 5.5rem);
+    --form-gutter: 2.5rem;
+    --columns: minmax(0, 19fr) minmax(0, 17fr);
+
+    position: relative;
+    grid-template: 1fr / var(--columns);
+  }
+
+  .header {
+    position: absolute;
+    inset: 0 0 auto;
+    min-block-size: 0;
+    grid-template-columns: var(--columns);
+    gap: 0;
+    padding: 0;
+    background: transparent;
+  }
+
+  .wordmark {
+    display: flex;
+    min-block-size: 6.4375rem;
+    align-items: center;
+    margin-inline: var(--gutter);
+    padding-block-start: .25rem;
+    border-block-end: 1px solid var(--line-on-dark);
+  }
+
+  .homeArea {
+    display: flex;
+    inline-size: min(100% - 2 * var(--form-gutter), var(--form-width));
+    justify-self: center;
+    justify-content: flex-end;
+    padding-block-start: .25rem;
+    color: var(--ink);
+  }
+
+  .homeLink {
+    padding-inline: .375rem;
+  }
+
+  .brand {
+    display: grid;
+    align-items: center;
+    padding-block: 8.5rem 5rem;
+  }
+
+  .brandInner {
+    container-type: inline-size;
+    padding: 0;
+    border: 0;
+  }
+
+  .brandTitle {
+    margin-inline-start: -.067em;
+    font-size: min(15.24cqw, 5.5625rem);
+    line-height: .944;
+  }
+
+  .brandTitle span {
+    display: block;
+  }
+
+  .brandDetails {
+    display: grid;
+    gap: .625rem;
+    margin-block-start: 2.9375rem;
+    padding-block-start: 2.125rem;
+    border-block-start: 1px solid var(--line-on-dark);
+    font-size: 1.1875rem;
+    font-weight: 500;
+    line-height: 1.6875rem;
+  }
+
+  .brandDetails p + p {
+    color: var(--muted-on-dark);
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.4375rem;
+  }
+
+  .main {
+    display: grid;
+    align-items: center;
+    padding: 7rem var(--form-gutter) 6rem;
+  }
+}
